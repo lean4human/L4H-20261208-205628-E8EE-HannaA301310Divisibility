@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\sum_{k=0}^{\\infty}\\frac{2^k\\binom{k^2}{n}}{3^{k+1}}.\n$$",
+      "id": "real-series",
+      "lean_fragment": "(fun k : ℕ => (2 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (3 : ℝ) ^ (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for each such $n$ the series converges and there exists an integer $q$ such that $a(n)=10q$.",
+      "id": "integer-quotient",
+      "lean_fragment": "∃ q : ℤ, HasSum\n      (fun k : ℕ => (2 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (3 : ℝ) ^ (k + 1))\n      ((10 : ℝ) * (q : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-153d719fd6b68ea3368f70bbfdddcffccf8b932a",
+  "reading": {
+    "en": {
+      "contribution": "For every positive index n, the series in the third FORMULA line converges to 10q for some integer q.",
+      "credit": "Paul D. Hanna added the conjecture in revisions 3 and 6 on March 18, 2018, with revision 6 setting n > 0. Revision 22 preserves that range. TrureTuring later proved the full claim under issue #21832 using falling_hasSum and result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "A301310 represents each term as a geometrically weighted average of square-index binomial coefficients. The conjecture asks for an exact arithmetic property of these real series.",
+      "statement": "For each positive integer $n$, consider the real series defining the $n$th term of OEIS A301310.\n\n$$\na(n)=\\sum_{k=0}^{\\infty}\\frac{2^k\\binom{k^2}{n}}{3^{k+1}}.\n$$\n\nPaul D. Hanna conjectured that $a(n)$ is divisible by $10$ for every $n>0$. Show that for each such $n$ the series converges and there exists an integer $q$ such that $a(n)=10q$.",
+      "title": "Hanna’s divisibility-by-10 conjecture for OEIS A301310"
+    },
+    "zh": {
+      "contribution": "对每个正下标 n，FORMULA 第三行所给级数收敛到 10q，其中 q 是整数。",
+      "credit": "Paul D. Hanna 于 2018 年 3 月 18 日在第 3 版加入猜想，并在同日的第 6 版将范围改为 n > 0。第 22 版沿用该范围。TrureTuring 在议题 #21832 下给出完整证明，见提交 0f32282effa807a75103fd2a4049cebab2bf2f71 中的 falling_hasSum 和 result。",
+      "motivation": "A301310 的各项由平方上标二项式系数的几何加权级数给出。猜想要求这些实数级数的和满足精确的整除条件。",
+      "statement": "对每个正整数 $n$，考虑定义 OEIS A301310 第 $n$ 项的实数级数。\n\n$$\na(n)=\\sum_{k=0}^{\\infty}\\frac{2^k\\binom{k^2}{n}}{3^{k+1}}.\n$$\n\nPaul D. Hanna 猜想，对所有 $n>0$，$a(n)$ 均能被 $10$ 整除。证明对每个这样的 $n$，上述级数收敛，且存在整数 $q$ 使得 $a(n)=10q$。",
+      "title": "Hanna 的 OEIS A301310 模 10 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205628-E8EE-HannaA301310Divisibility",
+  "review_scope": {
+    "boundary_cases": "The first admissible n is 1. The source has a(0)=1 and excludes n=0 from divisibility. Every series includes k=0, where Nat.choose 0 n=0 at positive n. Nat.choose also vanishes whenever k^2<n.",
+    "correspondence": {
+      "conclusion": "At each positive n the source series converges to 10 times an integer q that may depend on n.",
+      "correspondence": "Nat.choose gives the natural binomial coefficient and the summand is coerced to ℝ. HasSum asserts both convergence and the real value 10q. The witness q is in ℤ.",
+      "definitions": "The kth summand is 2^k times the usual binomial coefficient with upper argument k^2 and lower argument n, divided by 3^(k+1). The sum and equality are in ℝ.",
+      "hypotheses": "The outer index n is a positive natural number. The series index k runs over all natural numbers, starting at zero.",
+      "reviewer": "site-review-0pLRlx1x9gNNFm9FWZKrjZJeqFhyrfNEbWDaYXmX5L0",
+      "scope": "This is the second COMMENTS line of A301310. The first line asks for an explicit finite expression. A301311 uses k^2+n−1 as the upper argument. A301432 uses 3^k/4^(k+1) and divisor 21.",
+      "source_statement": "OEIS A301310, revision 22 of March 21, 2018, second COMMENTS line and third FORMULA line. OFFSET is 0,2. The history credits Paul D. Hanna for revisions 3 and 6 of March 18, 2018."
+    },
+    "dependencies": "The frozen target uses Mathlib's HasSum, real arithmetic and Nat.choose. The later complete Lean proof uses TrureTuring's falling_hasSum at m=2 for convergence and result for the sum equality.",
+    "domains": "n,k are natural numbers, q is an integer, and the series and equality are real.",
+    "nonvacuity": "The source lists a(1)=10, represented by q=1, and a(2)=360, represented by q=36. The claim covers all positive n.",
+    "preparer": "site-publication-153d719fd6b68ea3368f70bbfdddcffccf8b932a",
+    "reviewer": "site-review-0pLRlx1x9gNNFm9FWZKrjZJeqFhyrfNEbWDaYXmX5L0",
+    "source_sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278",
+    "target_digest": "e457d29f04369ffe913e8651c64ad43d996691c50aaeaa44c0962a96a441c4b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A301310 revision 22 (March 21, 2018, 12:13:41), COMMENTS (%C), second line: “a(n) is divisible by 10 for n>0 (conjecture).” FORMULA (%F), third line: “a(n) = Sum_{k>=0} 2^k * binomial(k^2, n) / 3^(k+1).” AUTHOR (%A), March 18, 2018.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring project settled the full positive-index conjecture in 2026 (preregistration #21832). Its result was already present in commit 35dca472d08d54f7ca348b4eeaf4ef22043f8c0d (November 1, 2026). At fixed revision 0f32282effa807a75103fd2a4049cebab2bf2f71, D5.S3.ArithSums.HannaA301310Divisibility.falling_hasSum with m=2 establishes real convergence and an integer quotient, and .result gives the exact multiple-of-ten equality. Independent historical priority remains unverified in the upstream dossier.",
+    "revision": "153d719fd6b68ea3368f70bbfdddcffccf8b932a",
+    "sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278"
+  },
+  "source_digest": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278",
+  "sources": {
+    "README.md": {
+      "sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Data.Nat.Choose.Basic\n\n/-- The real series in OEIS A301310 (revision 22), for positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ q : ℤ, HasSum\n      (fun k : ℕ => (2 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (3 : ℝ) ^ (k + 1))\n      ((10 : ℝ) * (q : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "e457d29f04369ffe913e8651c64ad43d996691c50aaeaa44c0962a96a441c4b5"
+  },
+  "target_id": "proposition"
+}
