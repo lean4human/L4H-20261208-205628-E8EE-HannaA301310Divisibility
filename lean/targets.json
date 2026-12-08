@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205628-E8EE-HannaA301310Divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider the real series defining the $n$th term of OEIS A301310.\n\n$$\na(n)=\\sum_{k=0}^{\\infty}\\frac{2^k\\binom{k^2}{n}}{3^{k+1}}.\n$$\n\nPaul D. Hanna conjectured that $a(n)$ is divisible by $10$ for every $n>0$. Show that for each such $n$ the series converges and there exists an integer $q$ such that $a(n)=10q$.",
+          "title": "Hanna’s divisibility-by-10 conjecture for OEIS A301310",
+          "value": "The conjecture asserts exact integrality and a common factor of ten for an infinite family of weighted square-binomial sums, at every positive index."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑定义 OEIS A301310 第 $n$ 项的实数级数。\n\n$$\na(n)=\\sum_{k=0}^{\\infty}\\frac{2^k\\binom{k^2}{n}}{3^{k+1}}.\n$$\n\nPaul D. Hanna 猜想，对所有 $n>0$，$a(n)$ 均能被 $10$ 整除。证明对每个这样的 $n$，上述级数收敛，且存在整数 $q$ 使得 $a(n)=10q$。",
+          "title": "Hanna 的 OEIS A301310 模 10 整除猜想",
+          "value": "该猜想刻画一族带几何权重的平方下标二项式系数级数的整性与公因数，要求每个正下标的级数和均为 10 的整数倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A301310 revision 22 (March 21, 2018, 12:13:41), COMMENTS (%C), second line: “a(n) is divisible by 10 for n>0 (conjecture).” FORMULA (%F), third line: “a(n) = Sum_{k>=0} 2^k * binomial(k^2, n) / 3^(k+1).” AUTHOR (%A), March 18, 2018.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring project settled the full positive-index conjecture in 2026 (preregistration #21832). Its result was already present in commit 35dca472d08d54f7ca348b4eeaf4ef22043f8c0d (November 1, 2026). At fixed revision 0f32282effa807a75103fd2a4049cebab2bf2f71, D5.S3.ArithSums.HannaA301310Divisibility.falling_hasSum with m=2 establishes real convergence and an integer quotient, and .result gives the exact multiple-of-ten equality. Independent historical priority remains unverified in the upstream dossier.",
+        "revision": "153d719fd6b68ea3368f70bbfdddcffccf8b932a",
+        "sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278"
+      },
+      "state": "preparing",
+      "target_digest": "e457d29f04369ffe913e8651c64ad43d996691c50aaeaa44c0962a96a441c4b5"
+    }
+  }
 }
