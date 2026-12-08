@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjecture includes n=1 and its a(1)=10. The term a(0)=1 is outside the conjecture.",
+      "clause": "positive-index",
+      "conclusion": "Each positive n receives its own integer quotient.",
+      "definitions": "The OEIS sequence starts at n=0, as indicated by OFFSET and the first listed term.",
+      "dependencies": "Natural order in Lean gives the literal source condition n>0.",
+      "hypotheses": "The only restriction on n is positivity.",
+      "nonvacuity": "The domain contains n=1, 2 and all larger natural numbers.",
+      "quantifiers": "∀ n : ℕ, 0 < n restricts the conjecture to every positive natural n.",
+      "scope_and_credit": "Hanna introduced the conjecture in revision 3 and changed the condition to n>0 in revision 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k=0 term and all terms with k^2<n vanish at positive n.",
+      "clause": "real-series",
+      "conclusion": "HasSum relates exactly the source summand to its real sum.",
+      "definitions": "The coefficient is Nat.choose (k ^ 2) n, coerced to ℝ, with numerator weight 2^k and denominator 3^(k+1).",
+      "dependencies": "Mathlib supplies natural binomial coefficients, real powers and HasSum.",
+      "hypotheses": "k starts at zero. The denominator is positive for every k.",
+      "nonvacuity": "At n=1 and k=1 the summand is 2/9.",
+      "quantifiers": "For fixed n, the function sent to HasSum ranges over all k : ℕ.",
+      "scope_and_credit": "This is the third FORMULA line of Hanna's A301310 revision 22. A301311 has a different binomial upper argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=1 gives the first positive-index value listed in the source.",
+      "clause": "integer-quotient",
+      "conclusion": "The series converges to a multiple of ten with an integer quotient.",
+      "definitions": "The value ((10 : ℝ) * (q : ℝ)) expresses divisibility and integrality of the real sum.",
+      "dependencies": "The fixed TrureTuring declarations supply summability and the exact equality for all positive n.",
+      "hypotheses": "The positive-index condition applies to the same n used in each term.",
+      "nonvacuity": "The quotient type ℤ is essential since division by 10 in ℝ alone places no restriction on a real sum.",
+      "quantifiers": "The existential q : ℤ comes inside the universal positive-index quantifier.",
+      "scope_and_credit": "The divisor ten belongs to Hanna's conjecture. The full formal result is credited separately to the TrureTuring project.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9133d31a1cdd9c78beeba872bbb1bc983b89f34b40bec7383cbe81e404b4d65",
+  "repository": "lean4human/L4H-20261208-205628-E8EE-HannaA301310Divisibility",
+  "reviewer_operation": "site-review-0pLRlx1x9gNNFm9FWZKrjZJeqFhyrfNEbWDaYXmX5L0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and formal target preserve both the second COMMENTS line and third FORMULA line of A301310 revision 22. The publication's Chinese translation uses the same real series, positive index and integer quotient. OEIS history credits Hanna for the conjecture and for setting the n>0 range in revision 6. The two powers, k^2 upper index, k>=0 range and the divisibility factor are all literal. HasSum gives the value of the convergent series. The same-entry finite-expression question has its own registered statement and includes n=0.",
+  "source_digest": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278",
+  "target_id": "proposition"
+}

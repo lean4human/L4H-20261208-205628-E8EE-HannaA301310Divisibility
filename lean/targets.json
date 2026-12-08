@@ -24,6 +24,30 @@
           "value": "该猜想刻画一族带几何权重的平方下标二项式系数级数的整性与公因数，要求每个正下标的级数和均为 10 的整数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible n is 1. The source has a(0)=1 and excludes n=0 from divisibility. Every series includes k=0, where Nat.choose 0 n=0 at positive n. Nat.choose also vanishes whenever k^2<n.",
+        "correspondence": {
+          "conclusion": "At each positive n the source series converges to 10 times an integer q that may depend on n.",
+          "correspondence": "Nat.choose gives the natural binomial coefficient and the summand is coerced to ℝ. HasSum asserts both convergence and the real value 10q. The witness q is in ℤ.",
+          "definitions": "The kth summand is 2^k times the usual binomial coefficient with upper argument k^2 and lower argument n, divided by 3^(k+1). The sum and equality are in ℝ.",
+          "hypotheses": "The outer index n is a positive natural number. The series index k runs over all natural numbers, starting at zero.",
+          "reviewer": "site-review-0pLRlx1x9gNNFm9FWZKrjZJeqFhyrfNEbWDaYXmX5L0",
+          "scope": "This is the second COMMENTS line of A301310. The first line asks for an explicit finite expression. A301311 uses k^2+n−1 as the upper argument. A301432 uses 3^k/4^(k+1) and divisor 21.",
+          "source_statement": "OEIS A301310, revision 22 of March 21, 2018, second COMMENTS line and third FORMULA line. OFFSET is 0,2. The history credits Paul D. Hanna for revisions 3 and 6 of March 18, 2018."
+        },
+        "dependencies": "The frozen target uses Mathlib's HasSum, real arithmetic and Nat.choose. The later complete Lean proof uses TrureTuring's falling_hasSum at m=2 for convergence and result for the sum equality.",
+        "domains": "n,k are natural numbers, q is an integer, and the series and equality are real.",
+        "evidence": {
+          "audit_sha256": "413effa3952b481e89b8dff66981701b662694594d421cfe703d1cb9124868f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9133d31a1cdd9c78beeba872bbb1bc983b89f34b40bec7383cbe81e404b4d65"
+        },
+        "nonvacuity": "The source lists a(1)=10, represented by q=1, and a(2)=360, represented by q=36. The claim covers all positive n.",
+        "preparer": "site-publication-153d719fd6b68ea3368f70bbfdddcffccf8b932a",
+        "reviewer": "site-review-0pLRlx1x9gNNFm9FWZKrjZJeqFhyrfNEbWDaYXmX5L0",
+        "source_sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278",
+        "target_digest": "e457d29f04369ffe913e8651c64ad43d996691c50aaeaa44c0962a96a441c4b5"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "153d719fd6b68ea3368f70bbfdddcffccf8b932a",
         "sha256": "9ab4f7e7790ea18fb417db0d73a98e7c99dadaad0639956aaf3477bfab9fc278"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e457d29f04369ffe913e8651c64ad43d996691c50aaeaa44c0962a96a441c4b5"
     }
   }
